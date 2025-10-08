@@ -1,0 +1,26 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # 1. MongoDB Service
+  mongo:
+    image: mongo:latest
+    container_name: mongodb_wellness
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db # Persist data
+    # Set entrypoint to reduce logging noise during startup
+    command: ["mongod", "--quiet"] 
+
+  # 2. Streamlit Application Service (LLM/Frontend)
+  app:
+    build: .
+    container_name: streamlit_wellness
+    ports:
+      - "8501:8501" # Expose Streamlit port
+    depends_on:
+      - mongo # Ensure mongo starts before the app
+
+volumes:
+  mongodb_data:

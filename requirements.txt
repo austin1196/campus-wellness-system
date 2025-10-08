@@ -1,0 +1,7 @@
+# requirements.txt
+streamlit
+pymongo
+pandas
+plotly
+transformers
+torch
